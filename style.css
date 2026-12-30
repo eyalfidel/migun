@@ -1,0 +1,86 @@
+@font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url(assets/fonts/open-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-display:swap;src:url(assets/fonts/open-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url(assets/fonts/open-sans-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Open Sans";font-weight:700;font-display:swap;src:url(assets/fonts/open-sans-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+
+:root{--green:rgb(73,86,10);--red:rgb(243,46,4)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--green);color:#fff;font:16px/1.2 "Open Sans",Arial,sans-serif}
+main{width:900px;max-width:100%;margin:0 auto;padding:53px 18px 100px}
+a{color:inherit;word-break:break-word}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+
+.top{display:flex;justify-content:space-between;width:864px;max-width:100%}
+.main-col{width:475px;flex:none}
+.logo{width:423px;height:423px;max-width:none;margin-left:-34px;flex:none}
+h1{margin:30px 0;padding:5px 0;font:bold 48px/1.2 Tahoma,Arial,sans-serif;color:var(--red);text-align:center;border-bottom:1px solid var(--red)}
+.cta{margin:0 0 30px;text-align:center}
+.btn{display:inline-block;max-width:100%;padding:15px 65px;background:var(--red);border:1px solid #fff;text-decoration:none;line-height:22px}
+.btn:hover,button:hover{filter:brightness(1.1)}
+
+form{position:relative;display:flex;flex-wrap:wrap;margin-bottom:30px;padding:10px 30px 8px;background:rgba(87,67,43,.3);border:1px solid #fff;font-size:14px}
+.fields{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between}
+.fields>input{width:45%;height:34px;margin:10px 0;padding:0 5px;border:1px solid #fff;border-radius:0;background:#fff;color:#000;font:inherit;text-align:right}
+.fields>input::placeholder{color:#000;opacity:1}
+.fields>input[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.fields>.trap{position:absolute;right:-9999px;width:1px}
+.council{position:relative;display:block;margin:10px 0;cursor:pointer}
+.council span{display:block;margin-bottom:6px;color:#ddd}
+.council b{color:#ff6a4a}
+.council input{position:absolute;opacity:0}
+.council i{position:relative;display:block;width:80px;height:29px;background:#7f8c8d;font-style:normal;line-height:29px}
+.council i:before{content:"לא";position:absolute;right:20px}
+.council i:after{content:"";position:absolute;left:0;top:0;width:27px;height:29px;background:#bdc3c7;transition:left .15s}
+.council input:checked+i{background:var(--red)}
+.council input:checked+i:before{content:"כן";right:auto;left:22px}
+.council input:checked+i:after{left:53px}
+.council input:focus-visible+i{outline:3px solid #ffd54a}
+button{align-self:flex-end;margin:0 10px 10px 0;padding:5px 15px;background:var(--red);border:1px solid #fff;border-radius:2px;color:#fff;font:18px/24px "Open Sans",Arial,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.status{flex:0 0 100%;margin:0;font-size:16px;font-weight:700;line-height:1.4}
+.status:not(:empty){padding:6px 0 10px}
+
+.content{overflow-wrap:break-word;margin-bottom:30px}
+ul,ol{margin:0;padding:0 1.4em 0 0}
+table{border-collapse:collapse}
+td{padding:0;vertical-align:top}
+.docs{width:100%;table-layout:fixed}
+.docs td{padding-left:8px}
+.people td{padding-left:20px}
+.press td{border:2px solid #cfd3bd}
+.social{display:flex;justify-content:center;flex-wrap:wrap}
+.social a{display:block;margin:3px 10px}
+
+@media(max-width:768px){
+main{padding:33px 8px 60px}
+.top{display:block}
+.main-col{width:100%}
+.portrait{width:100%}
+.logo{width:100%;height:auto;margin:0 0 30px}
+h1{font-size:clamp(38px,14vw,56px)}
+.btn{width:100%}
+form{display:block;padding:10px 20px}
+.fields>input{width:100%;font-size:16px}
+.council{width:100%}
+button{width:100%;margin:10px 0}
+/* שש העמודות נפרסות לרשימות לפי קטגוריה */
+.docs,.people{display:flex;flex-direction:column}
+.docs tbody,.docs tr,.people tbody,.people tr{display:contents}
+.docs td{padding:0}
+.docs td br,.docs td>div:empty{display:none}
+.docs td>div{padding:6px 0}
+.docs tr:nth-child(1) td{order:0}
+.docs tr:nth-child(2) td{margin-top:18px;padding-bottom:4px;border-bottom:1px solid var(--red);font-size:18px}
+.docs tr:nth-child(2) td:nth-child(1){order:1}
+.docs tr:nth-child(n+3) td:nth-child(-n+2){order:2}
+.docs tr:nth-child(2) td:nth-child(2){order:3}
+.docs tr:nth-child(n+3) td:nth-child(3),.docs tr:nth-child(n+3) td:nth-child(4){order:4}
+.docs tr:nth-child(2) td:nth-child(3){order:5}
+.docs tr:nth-child(n+3) td:nth-child(5){order:6}
+.docs tr:nth-child(2) td:nth-child(4){order:7}
+.docs tr:nth-child(n+3) td:nth-child(6){order:8}
+.people td{padding:0 0 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
