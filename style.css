@@ -3,7 +3,7 @@
 @font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url(assets/fonts/open-sans-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Open Sans";font-weight:700;font-display:swap;src:url(assets/fonts/open-sans-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 
-:root{--green:rgb(73,86,10);--red:rgb(243,46,4)}
+:root{--green:rgb(73,86,10);--red:rgb(243,46,4);--button:rgb(218,40,2)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--green);color:#fff;font:16px/1.2 "Open Sans",Arial,sans-serif}
@@ -17,7 +17,7 @@ img{display:block;max-width:100%;height:auto}
 .logo{width:423px;height:423px;max-width:none;margin-left:-34px;flex:none}
 h1{margin:30px 0;padding:5px 0;font:bold 48px/1.2 Tahoma,Arial,sans-serif;color:var(--red);text-align:center;border-bottom:1px solid var(--red)}
 .cta{margin:0 0 30px;text-align:center}
-.btn{display:inline-block;max-width:100%;padding:15px 65px;background:var(--red);border:1px solid #fff;text-decoration:none;line-height:22px}
+.btn{display:inline-block;max-width:100%;padding:15px 65px;background:var(--button);border:1px solid #fff;text-decoration:none;line-height:22px}
 .btn:hover,button:hover{filter:brightness(1.1)}
 
 form{position:relative;display:flex;flex-wrap:wrap;margin-bottom:30px;padding:10px 30px 8px;background:rgba(87,67,43,.3);border:1px solid #fff;font-size:14px}
@@ -37,7 +37,7 @@ form{position:relative;display:flex;flex-wrap:wrap;margin-bottom:30px;padding:10
 .council input:checked+i:before{content:"כן";right:auto;left:22px}
 .council input:checked+i:after{left:53px}
 .council input:focus-visible+i{outline:3px solid #ffd54a}
-button{align-self:flex-end;margin:0 10px 10px 0;padding:5px 15px;background:var(--red);border:1px solid #fff;border-radius:2px;color:#fff;font:18px/24px "Open Sans",Arial,sans-serif;cursor:pointer}
+button{align-self:flex-end;margin:0 10px 10px 0;padding:5px 15px;background:var(--button);border:1px solid #fff;border-radius:2px;color:#fff;font:18px/24px "Open Sans",Arial,sans-serif;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
 .status{flex:0 0 100%;margin:0;font-size:16px;font-weight:700;line-height:1.4}
 .status:not(:empty){padding:6px 0 10px}
@@ -52,6 +52,11 @@ td{padding:0;vertical-align:top}
 .press td{border:2px solid #cfd3bd}
 .social{display:flex;justify-content:center;flex-wrap:wrap}
 .social a{display:block;margin:3px 10px}
+
+footer{padding:0 18px 20px;text-align:center;font-size:14px}
+.statement{line-height:1.6}
+.statement h1{color:#fff;border-color:#fff;font-size:36px}
+.statement h2{margin:24px 0 6px;font-size:20px}
 
 @media(max-width:768px){
 main{padding:33px 8px 60px}
