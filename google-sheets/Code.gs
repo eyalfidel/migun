@@ -15,7 +15,7 @@ function doPost(e) {
     var row = sheet.getLastRow() + 1;
     if (row > sheet.getMaxRows()) sheet.insertRowAfter(sheet.getMaxRows());
     sheet.getRange(row, 1).setNumberFormat('dd/mm/yyyy hh:mm').setValue(new Date());
-    // פורמט טקסט: שומר על האפס בתחילת הנייד ומונע הרצת נוסחאות שנשלחו בטופס
+    // פורמט טקסט: שומר על האפס בתחילת הנייד
     sheet.getRange(row, 2, 1, 6).setNumberFormat('@')
       .setValues([[name, phone, clean(d.role), city, d.council === true ? 'כן' : 'לא', 'האתר']]);
     SpreadsheetApp.flush();
@@ -28,8 +28,9 @@ function doPost(e) {
   }
 }
 
+// מסיר סימנים בתחילת הטקסט שגורמים לגיליון להריץ אותו כנוסחה
 function clean(v) {
-  return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 100);
+  return String(v == null ? '' : v).replace(/\s+/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, 100);
 }
 
 function reply(o) {
